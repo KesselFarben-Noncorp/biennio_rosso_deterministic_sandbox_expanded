@@ -8,6 +8,8 @@ go-to: sandbox_menu
 
 @sandbox_menu
 
+- @clear_hand: Clear Hand
+- @make_adv_available: Make Advisors Available
 - @editresources: Edit Resources
 - @editpara_resources: Edit Paramilitary Resources
 - @editbudget: Edit Budget
@@ -19,6 +21,25 @@ go-to: sandbox_menu
 - @editparamilitary: Edit Paramilitary Groups
 - @editreichswehr: Edit Army and Police
 - @root: Exit Sandbox Menu
+
+@clear_hand
+go-to: sandbox_menu
+on-arrival: {!
+Q.advisor_action_timer = 6;
+if (Q.difficulty >= 0) {
+    window.dendryUI.dendryEngine.state.currentHands['main'] = [];
+} else {
+    window.dendryUI.dendryEngine.state.currentHands['main.main_easy'] = [];
+}
+!}
+
+@make_adv_available
+go-to: sandbox_menu
+on-arrival: {!
+Q.advisor_action_timer = 0;
+!}
+
+Made advisor actions available
 
 @editpartyfactions
 
